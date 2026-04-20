@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los 7 Códigos de la Magia de los Andes — Kausay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir: #080C14;
+      --or: #C8A96E;
+      --or-vif: #D4A853;
+      --cyan: #4ECDC4;
+      --creme: #F5F0E8;
+    }
+
+    body {
+      background-color: var(--noir);
+      color: var(--creme);
+      font-family: 'EB Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Étoiles animées */
+    #stars-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Gradients de fond */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(200,169,110,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(78,205,196,0.05) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      text-align: center;
+    }
+
+    /* Séparateur doré */
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--or), transparent);
+      margin: 0 auto 32px;
+    }
+
+    /* Surtitle */
+    .surtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--cyan);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      opacity: 0.85;
+    }
+
+    /* Titre principal */
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--or);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-shadow: 0 0 40px rgba(200,169,110,0.3);
+    }
+
+    /* Sous-titre */
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--creme);
+      opacity: 0.75;
+      margin-bottom: 40px;
+    }
+
+    .divider { margin-bottom: 40px; }
+
+    /* Texte accroche */
+    .hook {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      line-height: 1.8;
+      color: var(--creme);
+      opacity: 0.85;
+      margin-bottom: 16px;
+    }
+
+    .hook strong {
+      color: var(--or);
+      font-weight: 500;
+    }
+
+    /* Bullets bénéfices */
+    .benefits {
+      list-style: none;
+      margin: 32px auto;
+      max-width: 520px;
+      text-align: left;
+    }
+
+    .benefits li {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--creme);
+      opacity: 0.9;
+      padding: 8px 0 8px 28px;
+      position: relative;
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+    }
+
+    .benefits li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--or);
+      font-size: 0.75rem;
+      top: 11px;
+    }
+
+    /* Formulaire */
+    .form-wrapper {
+      margin-top: 48px;
+      background: rgba(200,169,110,0.04);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 4px;
+      padding: 40px 32px;
+    }
+
+    .form-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(245,240,232,0.05);
+      border: 1px solid rgba(200,169,110,0.3);
+      border-radius: 2px;
+      color: var(--creme);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      border-color: var(--or);
+    }
+
+    .form-input::placeholder {
+      color: rgba(245,240,232,0.35);
+    }
+
+    .btn-cta {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--or-vif);
+      border: none;
+      border-radius: 2px;
+      color: var(--noir);
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(212,168,83,0.3);
+    }
+
+    .btn-cta:hover {
+      background: var(--or);
+      box-shadow: 0 6px 30px rgba(212,168,83,0.5);
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--creme);
+      opacity: 0.4;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 64px;
+      font-size: 0.78rem;
+      color: var(--creme);
+      opacity: 0.3;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<div class="container">
+
+  <p class="surtitle">Tomo I — Kausay</p>
+  <h1>Los 7 Códigos<br>de la Magia de los Andes</h1>
+  <p class="subtitle">El camino del ser</p>
+
+  <div class="divider"></div>
+
+  <p class="hook">
+    Un viaje iniciático hacia las <strong>fuerzas ancestrales de los Andes</strong>.<br>
+    Descubre el primer código: <strong>Kausay</strong>, la energía vital que lo sostiene todo.
+  </p>
+
+  <ul class="benefits">
+    <li>Una novela iniciática gratuita para despertar tu conciencia</li>
+    <li>Acceso inmediato al PDF — Tomo I completo</li>
+    <li>El primer paso hacia los 7 Códigos de poder andino</li>
+  </ul>
+
+  <div class="form-wrapper">
+    <span class="form-label">Recibe el libro gratuitamente</span>
+
+    <form method="post" action="https://systeme.io/embedded/40057472/subscription">
+      <input
+        type="email"
+        name="email"
+        class="form-input"
+        placeholder="Tu dirección de email"
+        required
+      />
+      <input type="hidden" name="redirect_url" value="https://psychomagicien-sys.github.io/kausay-es/gracias.html" />
+      <button type="submit" class="btn-cta">Quiero mi libro gratuito ✦</button>
+    </form>
+
+    <p class="form-note">Sin spam. Puedes cancelar tu suscripción en cualquier momento.</p>
+  </div>
+
+  <p class="footer">© Kael Solano — Los 7 Códigos de la Magia de los Andes</p>
+
+</div>
+
+<script>
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 80; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.2 + 0.2,
+        alpha: Math.random(),
+        speed: Math.random() * 0.003 + 0.001,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const t = Date.now() * 0.001;
+    stars.forEach(s => {
+      const a = 0.3 + 0.5 * Math.sin(t * s.speed * 100 + s.phase);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200,169,110,${a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  initStars();
+  draw();
+  window.addEventListener('resize', () => { resize(); initStars(); });
+</script>
+
+</body>
+</html>
